@@ -1,0 +1,106 @@
+{
+  "clients": [
+    {
+      "name": "Atlas Cosmétiques SARL",
+      "email": "contact@atlascosmetiques.ma",
+      "documents": [
+        {
+          "type": "Facture",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-15"
+        },
+        {
+          "type": "Relevé bancaire",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-15"
+        },
+        {
+          "type": "Fiche de paie",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-15"
+        }
+      ]
+    },
+    {
+      "name": "Oasis Textile Industries",
+      "email": "compta@oasistextile.ma",
+      "documents": [
+        {
+          "type": "Facture",
+          "period": "2026-06",
+          "status": "Missing",
+          "deadline": "2026-07-10"
+        },
+        {
+          "type": "Relevé bancaire",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-10"
+        }
+      ]
+    },
+    {
+      "name": "Marrakech Digital Solutions",
+      "email": "finance@marrakechdigital.ma",
+      "documents": [
+        {
+          "type": "Facture",
+          "period": "2026-06",
+          "status": "Missing",
+          "deadline": "2026-07-05"
+        },
+        {
+          "type": "Fiche de paie",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-05"
+        }
+      ]
+    },
+    {
+      "name": "Atlantique Négoce SA",
+      "email": "administration@atlantiquenegoce.ma",
+      "documents": [
+        {
+          "type": "Facture",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-20"
+        },
+        {
+          "type": "Relevé bancaire",
+          "period": "2026-06",
+          "status": "Received",
+          "deadline": "2026-07-20"
+        },
+        {
+          "type": "Fiche de paie",
+          "period": "2026-06",
+          "status": "Missing",
+          "deadline": "2026-07-20"
+        }
+      ]
+    },
+    {
+      "name": "Fès Artisanat Export",
+      "email": "contact@fesartisanatexport.ma",
+      "documents": [
+        {
+          "type": "Relevé bancaire",
+          "period": "2026-06",
+          "status": "Missing",
+          "deadline": "2026-07-12"
+        },
+        {
+          "type": "Fiche de paie",
+          "period": "2026-06",
+          "status": "Missing",
+          "deadline": "2026-07-12"
+        }
+      ]
+    }
+  ]
+}
