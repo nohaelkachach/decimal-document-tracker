@@ -52,19 +52,26 @@ else:
                 )
 
             session_key = f"email_{client['name']}"
+            missing_fingerprint = tuple(sorted((d["type"], d["period"], d["deadline"]) for d in missing))
+            cached = st.session_state.get(session_key)
 
-            if session_key not in st.session_state:
+            if cached is None or cached["fingerprint"] != missing_fingerprint:
                 with st.spinner(f"Génération de l'email de relance pour {client['name']}..."):
                     try:
                         groq_client = get_groq_client()
-                        st.session_state[session_key] = generate_followup_email(groq_client, client, missing)
+                        email_text = generate_followup_email(groq_client, client, missing)
+                        st.session_state[session_key] = {
+                            "fingerprint": missing_fingerprint,
+                            "text": email_text,
+                        }
                     except Exception as e:
                         st.error(f"Erreur lors de la génération : {e}")
 
-            if session_key in st.session_state:
+            cached = st.session_state.get(session_key)
+            if cached is not None and cached["fingerprint"] == missing_fingerprint:
                 st.markdown("**✉️ Email de relance généré automatiquement :**")
                 st.markdown(
-                    render_email_card(client.get("email", ""), st.session_state[session_key]),
+                    render_email_card(client.get("email", ""), cached["text"]),
                     unsafe_allow_html=True,
                 )
-                copy_button(st.session_state[session_key], key=str(abs(hash(client["name"]))))
+                copy_button(cached["text"], key=str(abs(hash(client["name"]))))
